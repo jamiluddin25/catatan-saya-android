@@ -1,0 +1,276 @@
+* { box-sizing: border-box; }
+
+:root {
+    color-scheme: dark;
+    --page: #050505;
+    --card: #1d1d1f;
+    --text: #f7f7f7;
+    --muted: #a4a4a7;
+    --line: #343438;
+    --accent: #f36b35;
+    --button: #303034;
+    --overlay: rgba(0,0,0,.72);
+}
+
+body.light-mode {
+    color-scheme: light;
+    --page: #f4f4f6;
+    --card: #ffffff;
+    --text: #202024;
+    --muted: #77777f;
+    --line: #e4e4e8;
+    --accent: #e96935;
+    --button: #e8e8ec;
+    --overlay: rgba(20,20,25,.42);
+}
+
+html { min-height: 100%; background: var(--page); }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background .2s ease, color .2s ease;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell {
+    width: min(100%, 760px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 30px 110px;
+}
+.hero {
+    text-align: center;
+    padding-top: clamp(105px, 22vh, 190px);
+    margin-bottom: clamp(95px, 20vh, 170px);
+}
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(29px, 5vw, 38px);
+    line-height: 1.15;
+    font-weight: 750;
+    letter-spacing: -.8px;
+}
+.hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 19px;
+    font-weight: 700;
+}
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 42px;
+}
+.toolbar-actions { display: flex; align-items: center; gap: 18px; }
+.icon-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+}
+.icon-btn:active { background: var(--button); }
+.icon-btn svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.dots-btn { font-size: 34px; line-height: 1; padding-bottom: 8px; }
+.hamburger { width: 27px; display: grid; gap: 6px; }
+.hamburger i { height: 2px; width: 26px; background: currentColor; border-radius: 3px; }
+.menu-dot {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    top: 1px;
+    right: 0;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.section-label {
+    margin: 0 0 24px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 30px;
+}
+.note-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    padding: 23px;
+    border-radius: 19px;
+    background: var(--card);
+    color: var(--text);
+}
+.note-card h3 {
+    margin: 0 0 15px;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.note-card p {
+    margin: 0;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 600;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    overflow: hidden;
+}
+.note-card small {
+    margin-top: auto;
+    padding-top: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+.card-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 13px;
+}
+.card-actions button {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+}
+.card-actions button:hover { color: var(--text); border-color: var(--muted); }
+.empty {
+    grid-column: 1 / -1;
+    padding: 42px 12px;
+    text-align: center;
+    color: var(--muted);
+}
+.add-btn {
+    position: fixed;
+    z-index: 5;
+    right: max(25px, calc((100vw - 700px) / 2));
+    bottom: 28px;
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--button);
+    color: var(--text);
+    box-shadow: 0 5px 22px rgba(0,0,0,.25);
+}
+.add-btn svg {
+    width: 29px;
+    height: 29px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.menu-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: min(240px, 80vw);
+    margin: -25px 0 25px auto;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+.menu-panel[hidden], .search-panel[hidden], .form-overlay[hidden] { display: none; }
+.menu-panel button {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    text-align: left;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+}
+.menu-panel button:hover { background: var(--button); }
+.search-panel { margin: -20px 0 28px; }
+#search, #noteTitle, #noteContent {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    background: var(--card);
+    color: var(--text);
+}
+#search:focus, #noteTitle:focus, #noteContent:focus { border-color: var(--accent); }
+#search::placeholder, #noteTitle::placeholder, #noteContent::placeholder { color: var(--muted); }
+.form-overlay {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: end center;
+    padding: 18px;
+    background: var(--overlay);
+}
+.note-form {
+    width: min(100%, 560px);
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 15px 50px rgba(0,0,0,.3);
+}
+.form-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.form-heading h2 { margin: 0; font-size: 21px; }
+.close-btn { border: 0; background: transparent; color: var(--muted); font-size: 30px; }
+.note-form label { display: block; margin: 14px 0 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
+#noteContent { min-height: 145px; resize: vertical; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.form-actions button { padding: 12px 16px; border: 0; border-radius: 10px; font-weight: 700; }
+.primary-btn { background: var(--accent); color: white; }
+.secondary-btn { background: var(--button); color: var(--text); }
+
+@media (max-width: 520px) {
+    .app-shell { padding: 0 30px 105px; }
+    .hero { padding-top: 22vh; margin-bottom: 19vh; }
+    .hero h1 { font-size: 30px; }
+    .hero p { font-size: 18px; }
+    .toolbar { margin-bottom: 42px; }
+    .notes-grid { gap: 34px 30px; }
+    .note-card { min-height: 290px; padding: 22px 20px; border-radius: 18px; }
+    .note-card h3 { font-size: 15px; }
+    .note-card p { font-size: 14px; }
+    .add-btn { right: 28px; bottom: 28px; }
+}
+@media (max-width: 360px) {
+    .app-shell { padding-inline: 18px; }
+    .notes-grid { gap: 20px 14px; }
+    .note-card { padding: 16px; min-height: 260px; }
+}
