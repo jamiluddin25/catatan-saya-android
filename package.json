@@ -1,11 +1,11 @@
-
 {
   "name": "catatan-saya-android",
   "version": "1.0.0",
-  "description": "Aplikasi Catatan Saya",
-  "type": "module",
+  "private": true,
+  "description": "Aplikasi Catatan Saya untuk Android menggunakan Capacitor",
   "scripts": {
-    "build": "echo Build selesai"
+    "android:add": "cap add android",
+    "android:sync": "cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^9.0.0",
