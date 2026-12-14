@@ -1,0 +1,17 @@
+
+{
+  "name": "catatan-saya-android",
+  "version": "1.0.0",
+  "description": "Aplikasi Catatan Saya",
+  "type": "module",
+  "scripts": {
+    "build": "echo Build selesai"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}
